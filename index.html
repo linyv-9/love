@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>林迂❤️意璃</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  width:100vw;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:#fdd8e5;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.box{
+  width:90vw;max-width:380px;
+  background:#fff;border-radius:20px;padding:25px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.1);
+  text-align:center;
+}
+.title{color:#ff7fa7;font-size:22px;margin-bottom:20px;}
+.btn{
+  display:block;width:100%;
+  background:#ffc0d5;color:#fff;
+  border:none;border-radius:15px;padding:14px;
+  font-size:16px;font-weight:bold;margin:10px 0;
+  transition:transform 0.3s ease;
+}
+#game{display:none;}
+#result{margin-top:20px;padding:12px;background:#fff0f5;border-radius:12px;color:#ff7fa7;font-weight:bold;}
+.heart{font-size:60px;display:none;margin:20px 0;animation:beat 0.5s infinite alternate;}
+.name{font-size:24px;color:#ff5a9c;font-weight:bold;display:none;}
+@keyframes beat {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2 class="title">💖 林迂对意璃的喜欢程度 💖</h2>
+  <button class="btn" onclick="startGame()">🌸 开始游戏 🌸</button>
+  <div id="game">
+    <button class="btn" id="superLikeBtn" onclick="choose(1)">超喜欢</button>
+    <button class="btn" onclick="choose(2)">喜欢</button>
+    <button class="btn" onclick="choose(3)">不喜欢</button>
+  </div>
+  <div class="heart" id="heart">🥰❤️</div>
+  <div class="name" id="name">林迂</div>
+  <div id="result"></div>
+</div>
+<script>
+let scale = 1;
+function startGame(){
+  document.getElementById('game').style.display = 'block';
+  document.getElementById('result').innerText = '🥺 快选择吧～';
+}
+function choose(n){
+  const heart = document.getElementById('heart');
+  const name = document.getElementById('name');
+  const result = document.getElementById('result');
+  const opt1 = document.getElementById('superLikeBtn');
+  if(n === 1){
+    result.innerText = '💓 林迂最最最喜欢意璃啦！';
+    heart.style.display = 'block';
+    name.style.display = 'block';
+  }else{
+    scale *= 2;
+    opt1.style.transform = `scale(${scale})`;
+    result.innerText = '😠 必须选【超喜欢】！';
+  }
+}
+</script>
+</body>
+</html>
